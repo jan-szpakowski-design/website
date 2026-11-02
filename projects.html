@@ -5,11 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Szpakowski design</title>
   <link rel="canonical" href="https://janszpakowski.pl/projects">
-  <meta name="description" content="Selected product design, data visualisation and branding projects by Jan Szpakowski.">
+  <meta name="description" content="Product design, design leadership, AI-native process and branding work by Jan Szpakowski.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Szpakowski design">
+  <meta property="og:title" content="Projects">
+  <meta property="og:description" content="Product design, design leadership, AI-native process and branding work by Jan Szpakowski.">
+  <meta property="og:url" content="https://janszpakowski.pl/projects">
+  <meta property="og:image" content="https://janszpakowski.pl/assets/thumb-halo.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="815">
+  <meta property="og:image:alt" content="Halo home page with a dashboard and the sidebar of editors and workspaces">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 </head>
 <body>
@@ -37,10 +50,43 @@
       <h1>Projects</h1>
     </header>
 
+    <!-- Filter chips: revealed and wired up by script.js; without it the full list shows. -->
+    <div class="filters" role="group" aria-label="Filter projects by discipline" hidden>
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="product-design" aria-pressed="false">Product design</button>
+      <button class="filter" type="button" data-filter="leadership" aria-pressed="false">Leadership</button>
+      <button class="filter" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+    </div>
+    <p class="visually-hidden" id="filter-status" role="status" aria-live="polite"></p>
+
     <ul class="projects-list projects-list--all">
       <li class="project-card">
+        <a href="halo-pulse">
+          <span class="thumb-frame"><img class="thumb" src="assets/thumb-halo-pulse.png" alt="Halo Pulse signal line" width="960" height="540"></span>
+          <div class="body"><span class="name">Halo Pulse</span><span class="tag">Product design</span></div>
+        </a>
+      </li>
+      <li class="project-card">
+        <a href="next-generation-reports">
+          <span class="thumb-frame"><img class="thumb" src="assets/thumb-next-generation-reports.png" alt="The new Reports editor with an article layout, a text toolbar and a chart" width="1440" height="815"></span>
+          <div class="body"><span class="name">Next-generation Reports</span><span class="tag">Product design</span></div>
+        </a>
+      </li>
+      <li class="project-card">
+        <a href="halo-flows">
+          <span class="thumb-frame"><img class="thumb" src="assets/thumb-halo-flows.png" alt="Halo Flows steps connected on a canvas" width="960" height="540"></span>
+          <div class="body"><span class="name">Halo Flows</span><span class="tag">Product design</span></div>
+        </a>
+      </li>
+      <li class="project-card">
+        <a href="ai-native-design-process">
+          <span class="thumb-frame"><img class="thumb" src="assets/thumb-ai-native-design-process.png" alt="The seven steps of the design process as a loop" width="960" height="540"></span>
+          <div class="body"><span class="name">AI-native design process</span><span class="tag">Leadership</span></div>
+        </a>
+      </li>
+      <li class="project-card">
         <a href="halo-product-design">
-          <span class="thumb-frame"><img class="thumb" src="assets/thumb-halo.jpg" alt="Halo landing page, the hub for mTab's decision intelligence platform" width="800" height="450"></span>
+          <span class="thumb-frame"><img class="thumb" src="assets/thumb-halo.jpg" alt="Halo home page with a dashboard and the sidebar of editors and workspaces" width="1440" height="815"></span>
           <div class="body"><span class="name">Halo</span><span class="tag">Product design</span></div>
         </a>
       </li>
@@ -52,26 +98,26 @@
       </li>
       <li class="project-card">
         <a href="halo-branding">
-          <span class="thumb-frame"><img class="thumb" src="assets/thumb-halo-branding.png" alt="Halo brand mark" width="960" height="540"></span>
-          <div class="body"><span class="name">Halo</span><span class="tag">Branding</span></div>
+          <span class="thumb-frame"><img class="thumb" src="assets/thumb-halo-branding.png" alt="Halo brand mark" width="960" height="540" loading="lazy" decoding="async"></span>
+          <div class="body"><span class="name">Halo branding</span><span class="tag">Branding</span></div>
         </a>
       </li>
       <li class="project-card">
         <a href="design-systems">
-          <span class="thumb-frame"><img class="thumb" src="assets/thumb-design-systems.png" alt="Design system component library" width="960" height="540"></span>
+          <span class="thumb-frame"><img class="thumb" src="assets/thumb-design-systems.png" alt="Design system component library" width="960" height="540" loading="lazy" decoding="async"></span>
           <div class="body"><span class="name">Design systems</span><span class="tag">Leadership</span></div>
         </a>
       </li>
       <li class="project-card">
         <a href="mtab-design-team">
-          <span class="thumb-frame"><img class="thumb" src="assets/thumb-leadership.png" alt="mTab Design team" width="960" height="540"></span>
+          <span class="thumb-frame"><img class="thumb" src="assets/thumb-leadership.png" alt="mTab Design team" width="960" height="540" loading="lazy" decoding="async"></span>
           <div class="body"><span class="name">mTab Design team</span><span class="tag">Leadership</span></div>
         </a>
       </li>
       <li class="project-card">
         <a href="mtab-branding">
-          <span class="thumb-frame"><img class="thumb" src="assets/thumb-mtab-branding.png" alt="mTab brand mark" width="960" height="540"></span>
-          <div class="body"><span class="name">mTab</span><span class="tag">Branding</span></div>
+          <span class="thumb-frame"><img class="thumb" src="assets/thumb-mtab-branding.png" alt="mTab brand mark" width="960" height="540" loading="lazy" decoding="async"></span>
+          <div class="body"><span class="name">mTab branding</span><span class="tag">Branding</span></div>
         </a>
       </li>
       <li class="project-card">
@@ -95,7 +141,7 @@
       <li class="project-card">
         <a href="discover-and-stories">
           <span class="thumb-frame"><img class="thumb" src="assets/thumb-discover-stories.jpg" alt="Discover and Stories map visualisation" width="800" height="450" loading="lazy" decoding="async"></span>
-          <div class="body"><span class="name">Discover &amp; Stories</span><span class="tag">Product design</span></div>
+          <div class="body"><span class="name">Discover and Stories</span><span class="tag">Product design</span></div>
         </a>
       </li>
       <li class="project-card">

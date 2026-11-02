@@ -22,18 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
       themeButton.setAttribute('title', label);
     };
 
-    // Eases the colours for the length of the switch only (see
-    // .theme-transition in style.css); reduced motion is handled there.
-    let easeTimer;
-    const easeThemeChange = () => {
-      clearTimeout(easeTimer);
-      root.classList.add('theme-transition');
-      easeTimer = setTimeout(() => root.classList.remove('theme-transition'), 250);
-    };
-
-    themeButton.addEventListener('click', () => {
-      const next = activeTheme() === 'dark' ? 'light' : 'dark';
-      easeThemeChange();
+    const applyTheme = (next) => {
       root.setAttribute('data-theme', next);
       try {
         localStorage.setItem('theme', next);
@@ -41,6 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
         /* private browsing or blocked storage — the choice just won't persist */
       }
       syncThemeButton();
+    };
+
+    themeButton.addEventListener('click', () => {
+      const next = activeTheme() === 'dark' ? 'light' : 'dark';
+      // A View Transition crossfades a snapshot of the whole page in one
+      // step, so nothing changes element by element and nothing can
+      // flicker. Browsers without it switch instantly.
+      if (document.startViewTransition) document.startViewTransition(() => applyTheme(next));
+      else applyTheme(next);
     });
 
     // Keep the label honest while we're still following the OS.
@@ -82,6 +80,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Leaving the mobile range must never strand the nav in a hidden state.
     mobile.addEventListener('change', () => setNavOpen(false));
   }
+
+  /* ---------- Screenshots: a placeholder until each one arrives ---------- */
+  document.querySelectorAll('.figure img').forEach((img) => {
+    if (img.complete) return;
+    img.classList.add('is-loading');
+    const done = () => img.classList.remove('is-loading');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
 
   /* ---------- Screenshots: click to see larger ---------- */
   const shots = document.querySelectorAll('.figure img');
@@ -229,6 +236,64 @@ document.addEventListener('DOMContentLoaded', () => {
           open(img);
         }
       });
+    });
+  }
+
+  /* ---------- Projects page: filter by discipline ---------- */
+  const filterBar = document.querySelector('.filters');
+  const projectCards = document.querySelectorAll('.projects-list--all .project-card');
+
+  if (filterBar && projectCards.length) {
+    const status = document.getElementById('filter-status');
+    const calmFilters = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const slug = (text) => text.trim().toLowerCase().replace(/\s+/g, '-');
+    const tagOf = (card) => slug(card.querySelector('.tag').textContent);
+    const buttons = [...filterBar.querySelectorAll('.filter')];
+
+    // Each chip shows how many projects it holds.
+    buttons.forEach((button) => {
+      const value = button.dataset.filter;
+      const count = value === 'all'
+        ? projectCards.length
+        : [...projectCards].filter((card) => tagOf(card) === value).length;
+      const badge = document.createElement('span');
+      badge.className = 'filter-count';
+      badge.textContent = count;
+      button.append(badge);
+    });
+
+    const applyFilter = (value, animate) => {
+      let shown = 0;
+      projectCards.forEach((card) => {
+        const match = value === 'all' || tagOf(card) === value;
+        card.hidden = !match;
+        if (!match) return;
+        shown += 1;
+        if (animate && !calmFilters.matches) {
+          card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+        }
+      });
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));
+      // Announced to screen readers only when someone changes the filter.
+      if (status && animate) status.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}`;
+    };
+
+    // The choice lives in the address (?filter=branding), so a filtered view
+    // can be shared or bookmarked, and survives coming back to the page.
+    const valid = new Set(buttons.map((button) => button.dataset.filter));
+    const initial = new URLSearchParams(window.location.search).get('filter');
+    applyFilter(valid.has(initial) ? initial : 'all', false);
+    filterBar.hidden = false;
+
+    filterBar.addEventListener('click', (event) => {
+      const button = event.target.closest('.filter');
+      if (!button) return;
+      const value = button.dataset.filter;
+      applyFilter(value, true);
+      const url = new URL(window.location.href);
+      if (value === 'all') url.searchParams.delete('filter');
+      else url.searchParams.set('filter', value);
+      window.history.replaceState(null, '', url);
     });
   }
 });

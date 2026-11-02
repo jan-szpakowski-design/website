@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-native design process — Szpakowski design</title>
+  <meta name="description" content="How the mTab design team works with AI at every stage: defining the problem, research, requirements, design, feedback and testing, handoff and analysing the results.">
+  <link rel="canonical" href="https://janszpakowski.pl/ai-native-design-process">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Szpakowski design">
+  <meta property="og:title" content="AI-native design process">
+  <meta property="og:description" content="How the mTab design team works with AI at every stage: defining the problem, research, requirements, design, feedback and testing, handoff and analysing the results.">
+  <meta property="og:url" content="https://janszpakowski.pl/ai-native-design-process">
+  <meta property="og:image" content="https://janszpakowski.pl/assets/thumb-ai-native-design-process.png">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="The seven steps of the design process as a loop">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="logo" href="./" aria-label="Szpakowski design"><span class="logo-name">Szpakowski</span><span class="logo-gap"> </span><span class="logo-suffix">design</span></a>
+    <nav class="nav" id="site-nav">
+      <a href="projects" aria-current="page">projects</a>
+      <a href="about">about</a>
+      <a href="contact">contact</a>
+    </nav>
+    <div class="header-controls">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+        <svg class="icon-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <article class="content content--article">
+    <div><a class="link" href="projects">← Back to all projects</a></div>
+
+    <header class="section-header">
+      <h1>AI-native design process</h1>
+      <p class="intro">How my team designs with AI, from defining the problem to analysing the results</p>
+    </header>
+
+    <figure class="figure">
+      <img src="assets/thumb-ai-native-design-process.png" alt="The seven steps of the design process as a loop" width="960" height="540">
+    </figure>
+
+    <section class="article-section">
+      <h2>Challenge</h2>
+      <p>I was tasked with reimagining our design process around AI, so the design team could deliver more, faster, and keep up with the pace of development, which AI was speeding up too.</p>
+      <p>In the old process everything was designed by hand in Figma. It took a lot of time, and the result was static mockups that were hard to hand off. Keeping the design system and every artboard up to date in Figma was a job in itself.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Process overview</h2>
+      <p>Our process has seven steps and runs as a loop: what we learn at the end shapes the next problem we take on. The steps aren't new. What's changed is how much comes out of them: AI does more of the legwork at every step, and people make the decisions.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Step 1: Define the problem</h2>
+      <p>Every project starts by agreeing on the problem: what we're solving and for whom, so everything that follows has something clear to be measured against. AI helps by providing the data that proves the problem is real.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Step 2: Research</h2>
+      <p>Research starts broad, and AI makes it much faster. We use Claude Code and NotebookLM to explore the problem space, and Claude analyses interview transcripts and queries our PostHog usage data. Choosing what to look into, and what the findings mean, stays with us.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Step 3: Requirements</h2>
+      <p>Requirements come together in a PRD, including the measures of success we'll check the finished work against. A discussion with the product manager or a designer starts it, our internal agent writes the first draft, and the rest of the team refines it.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Step 4: Design</h2>
+      <p>From the PRD we build a working prototype in Claude Design. Our design system lives in code and Claude Design is updated from it, so prototypes never drift from the product. With the pixel pushing gone, designers spend their time thinking and making conscious design decisions.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Step 5: Feedback &amp; testing</h2>
+      <p>Because the prototype works, we can test it with Engineering, business stakeholders, our internal data team and, whenever we can, our users. AI transcribes and tracks the feedback, so designers can focus on the conversation instead of taking notes.</p>
+      <p>We iterate quickly, and AI makes it easy to change the prototype or build variants to compare. After design reviews, AI turns what was discussed into defects and updates the prototype with the improvements.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Step 6: Handoff</h2>
+      <p>The refined PRD and the prototype are the handoff, and both are AI-friendly. Engineering's agents can read them directly, starting with a scoping agent that helps engineers plan the work before they build it.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Step 7: Analyse the results</h2>
+      <p>Once the work is live, we check it against the measures of success in its PRD. A scheduled agent tracks usage for a set period and reports back, while we run customer interviews and decide what to do next. Those findings become Step 1 of the next project.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Outcome</h2>
+      <p>Designing a feature used to take about a week. Now it takes roughly a day, and the result is an interactive prototype rather than static mockups.</p>
+      <p>Early exploration now puts up to 20 different ideas on the table instead of one, and designers no longer track and incorporate feedback by hand.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>What's next</h2>
+      <p>The tools will keep changing, but the core of the process stays the same. The designer's role is shifting, and rests more on taste and judgement than on manual skills. I'll keep looking at how the process can evolve with it.</p>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <h2 class="h3" id="related-title">Related projects</h2>
+      <ul class="projects-list projects-list--home">
+        <li class="project-card">
+          <a href="mtab-design-team">
+            <span class="thumb-frame"><img class="thumb" src="assets/thumb-leadership.png" alt="mTab Design team" width="960" height="540" loading="lazy" decoding="async"></span>
+            <div class="body"><span class="name">mTab Design team</span><span class="tag">Leadership</span></div>
+          </a>
+        </li>
+        <li class="project-card">
+          <a href="design-systems">
+            <span class="thumb-frame"><img class="thumb" src="assets/thumb-design-systems.png" alt="Design system component library" width="960" height="540" loading="lazy" decoding="async"></span>
+            <div class="body"><span class="name">Design systems</span><span class="tag">Leadership</span></div>
+          </a>
+        </li>
+        <li class="project-card">
+          <a href="next-generation-reports">
+            <span class="thumb-frame"><img class="thumb" src="assets/thumb-next-generation-reports.png" alt="The new Reports editor with an article layout, a text toolbar and a chart" width="1440" height="815" loading="lazy" decoding="async"></span>
+            <div class="body"><span class="name">Next-generation Reports</span><span class="tag">Product design</span></div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <nav class="project-pager" aria-label="All projects">
+      <a class="link" href="projects">← Back to all projects</a>
+    </nav>
+  </article>
+
+  <script src="script.js"></script>
+  <script data-goatcounter="https://janszpakowski.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -68,4 +68,20 @@
     <loc>https://janszpakowski.pl/getbadges-branding</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://janszpakowski.pl/ai-native-design-process</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://janszpakowski.pl/halo-flows</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://janszpakowski.pl/halo-pulse</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://janszpakowski.pl/next-generation-reports</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

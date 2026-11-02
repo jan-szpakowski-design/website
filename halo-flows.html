@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halo Flows — Szpakowski design</title>
+  <meta name="description" content="Halo Flows: the orchestration and automation layer that turns recurring research work into workflows with review built in.">
+  <link rel="canonical" href="https://janszpakowski.pl/halo-flows">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Szpakowski design">
+  <meta property="og:title" content="Halo Flows">
+  <meta property="og:description" content="Halo Flows: the orchestration and automation layer that turns recurring research work into workflows with review built in.">
+  <meta property="og:url" content="https://janszpakowski.pl/halo-flows">
+  <meta property="og:image" content="https://janszpakowski.pl/assets/thumb-halo-flows.png">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Halo Flows steps connected on a canvas">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="logo" href="./" aria-label="Szpakowski design"><span class="logo-name">Szpakowski</span><span class="logo-gap"> </span><span class="logo-suffix">design</span></a>
+    <nav class="nav" id="site-nav">
+      <a href="projects" aria-current="page">projects</a>
+      <a href="about">about</a>
+      <a href="contact">contact</a>
+    </nav>
+    <div class="header-controls">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+        <svg class="icon-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <article class="content content--article">
+    <div><a class="link" href="projects">← Back to all projects</a></div>
+
+    <header class="section-header">
+      <h1>Halo Flows</h1>
+      <p class="intro">Automating recurring research work, with a person approving the output</p>
+    </header>
+
+    <figure class="figure">
+      <img src="assets/flows-1-canvas.png" alt="A weekly flow on the canvas: a schedule trigger, a script, an agent step and a conditional branch leading to publishing reports, with the steps panel on the left" width="1440" height="900">
+      <figcaption>Flows – a weekly flow laid out on the canvas</figcaption>
+    </figure>
+
+    <section class="article-section">
+      <h2>Overview</h2>
+      <p>Halo Flows is the orchestration and automation layer inside Halo. It runs the analysis and reporting work teams repeat every week, like a competitive review, a wave readout or an executive brief, with review built in.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>Challenge</h2>
+      <p>Research teams rebuild the same outputs week after week. The analysis barely changes, but someone still has to pull the data, run it and write it up by hand. Automation only works if people can see what it did and approve what goes out.</p>
+    </section>
+
+    <section class="article-section">
+      <h2>My role</h2>
+      <p>I design both sides of Flows: building flows and using them. The canvas editor is for advanced users and data scientists, who automate data transformation and analysis that would otherwise be done by hand. For everyone else, using a flow should be simple: start it, approve what needs a person, and work with what it produces.</p>
+      <p>One of the first decisions was to make the editor a canvas. Seeing a flow laid out visually makes it easier to understand what it does, and much easier to debug when something goes wrong.</p>
+      <p>Flows also follows a principle that runs through all of Halo's editors: capabilities come in layers, and people use whichever suits them. They can build and refine a flow entirely through Halo AI chat or shape it visually on the canvas, and the layers are designed to go further, towards scripting steps for advanced users.</p>
+      <p>The project is still in progress.</p>
+    </section>
+
+    <figure class="figure">
+      <img src="assets/flows-4-halo-ai.png" alt="Halo AI beside the canvas proposing a new conditional step, with Discard and Add to canvas buttons" width="1440" height="900" loading="lazy" decoding="async">
+      <figcaption>Halo AI – a suggested step to review before it's added to the canvas</figcaption>
+    </figure>
+
+    <section class="article-section">
+      <h2>How Flows work</h2>
+      <p>A flow runs in five stages. It starts from a trigger: a manual start, a schedule, or an event in a connected system, like new tracker data arriving. Then it reads survey data in Halo and connected sources such as CRM and experience platforms.</p>
+    </section>
+
+    <figure class="figure">
+      <img src="assets/flows-5-run-form.png" alt="A dialog for designing the run form, with field toggles on the left and a live preview of the form on the right" width="1440" height="900" loading="lazy" decoding="async">
+      <figcaption>Run form – choosing what people fill in when they start a flow</figcaption>
+    </figure>
+
+    <div class="article-section">
+      <p>Established analysis runs first, then AI drafts the output, whether that's a brief, a report or a recommendation. Finally a person reviews it: higher-stakes outputs pass a checkpoint, while routine ones go straight to the team or system that needs them.</p>
+      <p>On the canvas, each of those stages is a step people can see, connect and branch, so it's always clear what a flow does and why. The results land in the tools teams already use, like Salesforce, Qualtrics, Slack and email.</p>
+    </div>
+
+    <section class="related" aria-labelledby="related-title">
+      <h2 class="h3" id="related-title">Related projects</h2>
+      <ul class="projects-list projects-list--home">
+        <li class="project-card">
+          <a href="halo-product-design">
+            <span class="thumb-frame"><img class="thumb" src="assets/thumb-halo.jpg" alt="Halo home page with a dashboard and the sidebar of editors and workspaces" width="1440" height="815" loading="lazy" decoding="async"></span>
+            <div class="body"><span class="name">Halo</span><span class="tag">Product design</span></div>
+          </a>
+        </li>
+        <li class="project-card">
+          <a href="halo-pulse">
+            <span class="thumb-frame"><img class="thumb" src="assets/thumb-halo-pulse.png" alt="Halo Pulse signal line" width="960" height="540" loading="lazy" decoding="async"></span>
+            <div class="body"><span class="name">Halo Pulse</span><span class="tag">Product design</span></div>
+          </a>
+        </li>
+        <li class="project-card">
+          <a href="next-generation-reports">
+            <span class="thumb-frame"><img class="thumb" src="assets/thumb-next-generation-reports.png" alt="The new Reports editor with an article layout, a text toolbar and a chart" width="1440" height="815" loading="lazy" decoding="async"></span>
+            <div class="body"><span class="name">Next-generation Reports</span><span class="tag">Product design</span></div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <nav class="project-pager" aria-label="All projects">
+      <a class="link" href="projects">← Back to all projects</a>
+    </nav>
+  </article>
+
+  <script src="script.js"></script>
+  <script data-goatcounter="https://janszpakowski.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
