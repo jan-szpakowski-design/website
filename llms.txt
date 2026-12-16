@@ -1,0 +1,37 @@
+# Jan Szpakowski
+
+> Jan Szpakowski is Head of Design at mTab, based in Poznań, Poland. Twenty years in product design, design leadership and branding. Jan leads mTab's AI-native design team and works on product strategy and the design of Halo, mTab's decision intelligence platform for market research.
+
+Jan joined Slideworx as Head of Design in 2016 and kept the role after mTab acquired the company in 2019. Before that Jan worked in web development and as a freelance UX/UI and branding designer, after graduating from Poznań University of Technology. This site is Jan's portfolio: case studies in product design, design leadership and branding.
+
+## About and contact
+
+- [About](https://janszpakowski.pl/about): background, career and how Jan works with AI today
+- [Contact](https://janszpakowski.pl/contact): email jan.szpakowski@gmail.com, LinkedIn https://www.linkedin.com/in/janszpakowski/, Poznań, Poland (CET)
+- [All projects](https://janszpakowski.pl/projects)
+
+## Product design
+
+- [Halo](https://janszpakowski.pl/halo-product-design): pulling mTab's decision intelligence platform into one coherent product, as Head of Design
+- [Halo Pulse](https://janszpakowski.pl/halo-pulse): an AI-powered, ranked briefing that tells business leaders what changed, why it matters and what to do next
+- [Halo Flows](https://janszpakowski.pl/halo-flows): the orchestration and automation layer that turns recurring research work into workflows with review built in
+- [Studio](https://janszpakowski.pl/studio): Halo's reporting tool redesigned from scratch on a shared document format, with AI chat as the main way to create and edit reports
+- [Data visualisations](https://janszpakowski.pl/data-visualisations): more than 30 bespoke interactive visualisations for market research data, built for global automotive brands
+- [Reports](https://janszpakowski.pl/reports-product-design): cross-tabulation, data visualisation and reporting for market research professionals
+- [Tables](https://janszpakowski.pl/tables-product-design): tabular reporting for data-driven stakeholders inside the Report Viewer
+- [Discover and Stories](https://janszpakowski.pl/discover-and-stories): guided data exploration and a report editor for enterprise research clients
+- [Marketplace](https://janszpakowski.pl/marketplace-product-design): a two-sided e-commerce platform bringing self-service commerce to enterprise research data
+
+## Design leadership
+
+- [AI-native design process](https://janszpakowski.pl/ai-native-design-process): how the mTab design team works with AI at every stage, from defining the problem to analysing the results
+- [mTab Design team](https://janszpakowski.pl/mtab-design-team): turning a group of solo designers into a team through process, mentoring and hiring
+- [Design systems](https://janszpakowski.pl/design-systems): how mTab went from separate design systems to one shared system, and then moved to Microsoft Fluent
+
+## Branding
+
+- [Halo branding](https://janszpakowski.pl/halo-branding): brand identity for Halo, with a logo system, colour palette and brand guidelines
+- [mTab branding](https://janszpakowski.pl/mtab-branding): a new company identity after the Slideworx acquisition, with a logo system, palette and brand book
+- [GetBadges](https://janszpakowski.pl/getbadges-branding): fun, retro branding for a Poznań startup that gamified developers' work
+- [Golem Brewery](https://janszpakowski.pl/golem-brewery): a logo for Browar Golem, a Poznań craft brewery inspired by the golem legends
+- [Mint Projects](https://janszpakowski.pl/mint-projects): minimal brand identity for an IT project management consultancy
