@@ -54,7 +54,8 @@
     </header>
 
     <figure class="figure">
-      <img src="assets/thumb-ai-native-design-process.png" alt="The seven steps of the design process as a loop" width="960" height="540">
+      <img class="figure-illustration illustration-light" src="assets/ai-native-process-light.svg" alt="The seven steps of the design process as a loop" width="960" height="540">
+      <img class="figure-illustration illustration-dark" src="assets/ai-native-process-dark.svg" alt="The seven steps of the design process as a loop" width="960" height="540">
     </figure>
 
     <section class="article-section">
@@ -63,45 +64,69 @@
       <p>In the old process everything was designed by hand in Figma. It took a lot of time, and the result was static mockups that were hard to hand off. Keeping the design system and every artboard up to date in Figma was a job in itself.</p>
     </section>
 
-    <section class="article-section">
-      <h2>Process overview</h2>
+    <section class="article-section" aria-labelledby="process-title">
+      <h2 id="process-title">Process overview</h2>
       <p>Our process has seven steps and runs as a loop: what we learn at the end shapes the next problem we take on. The steps aren't new. What's changed is how much comes out of them: AI does more of the legwork at every step, and people make the decisions.</p>
-    </section>
-
-    <section class="article-section">
-      <h2>Step 1: Define the problem</h2>
-      <p>Every project starts by agreeing on the problem: what we're solving and for whom, so everything that follows has something clear to be measured against. AI helps by providing the data that proves the problem is real.</p>
-    </section>
-
-    <section class="article-section">
-      <h2>Step 2: Research</h2>
-      <p>Research starts broad, and AI makes it much faster. We use Claude Code and NotebookLM to explore the problem space, and Claude analyses interview transcripts and queries our PostHog usage data. Choosing what to look into, and what the findings mean, stays with us.</p>
-    </section>
-
-    <section class="article-section">
-      <h2>Step 3: Requirements</h2>
-      <p>Requirements come together in a PRD, including the measures of success we'll check the finished work against. A discussion with the product manager or a designer starts it, our internal agent writes the first draft, and the rest of the team refines it.</p>
-    </section>
-
-    <section class="article-section">
-      <h2>Step 4: Design</h2>
-      <p>From the PRD we build a working prototype in Claude Design. Our design system lives in code and Claude Design is updated from it, so prototypes never drift from the product. With the pixel pushing gone, designers spend their time on thinking and design decisions.</p>
-    </section>
-
-    <section class="article-section">
-      <h2>Step 5: Feedback &amp; testing</h2>
-      <p>Because the prototype works, we can test it with Engineering, business stakeholders, our internal data team and, whenever we can, our users. AI transcribes and tracks the feedback, so designers can focus on the conversation instead of taking notes.</p>
-      <p>We iterate quickly, and AI makes it easy to change the prototype or build variants to compare. After design reviews, AI turns what was discussed into defects and updates the prototype with the improvements.</p>
-    </section>
-
-    <section class="article-section">
-      <h2>Step 6: Handoff</h2>
-      <p>The refined PRD and the prototype are the handoff, and both are AI-friendly. Engineering's agents can read them directly, starting with a scoping agent that helps engineers plan the work before they build it.</p>
-    </section>
-
-    <section class="article-section">
-      <h2>Step 7: Analyse the results</h2>
-      <p>Once the work is live, we check it against the measures of success in its PRD. A scheduled agent tracks usage for a set period and reports back, while we run customer interviews and decide what to do next. Those findings become Step 1 of the next project.</p>
+      <div class="timeline-wrap">
+        <ol class="timeline">
+          <li class="timeline-step" id="step-1" tabindex="-1">
+            <span class="timeline-marker" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg></span>
+            <div class="timeline-body">
+              <h3>Define the problem</h3>
+              <p>Every project starts by agreeing on the problem: what we're solving and for whom, so everything that follows has something clear to be measured against. AI helps by providing the data that proves the problem is real.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-marker" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 7v4"/><path d="M11 15h.01"/></svg></span>
+            <div class="timeline-body">
+              <h3>Research</h3>
+              <p>Research starts broad, and AI makes it much faster. We use Claude Code and NotebookLM to explore the problem space, and Claude analyses interview transcripts and queries our PostHog usage data. Choosing what to look into, and what the findings mean, stays with us.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-marker" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span>
+            <div class="timeline-body">
+              <h3>Requirements</h3>
+              <p>Requirements come together in a PRD, including the measures of success we'll check the finished work against. A discussion with the product manager or a designer starts it, our internal agent writes the first draft, and the rest of the team refines it.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-marker" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+            <div class="timeline-body">
+              <h3>Design</h3>
+              <p>From the PRD we build a working prototype in Claude Design. Our design system lives in code and Claude Design is updated from it, so prototypes never drift from the product. With the pixel pushing gone, designers spend their time on thinking and design decisions.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-marker" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg></span>
+            <div class="timeline-body">
+              <h3>Feedback &amp; testing</h3>
+              <p>Because the prototype works, we can test it with Engineering, business stakeholders, our internal data team and, whenever we can, our users. AI transcribes and tracks the feedback, so designers can focus on the conversation instead of taking notes.</p>
+              <p>We iterate quickly, and AI makes it easy to change the prototype or build variants to compare. After design reviews, AI turns what was discussed into defects and updates the prototype with the improvements.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-marker" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V2"/><path d="m15.4 17.4 3.2-2.8a2 2 0 1 1 2.8 2.9l-3.6 3.3c-.7.8-1.7 1.2-2.8 1.2h-4c-1.1 0-2.1-.4-2.8-1.2l-1.302-1.464A1 1 0 0 0 6.151 19H5"/><path d="M2 14h12a2 2 0 0 1 0 4h-2"/><path d="M4 10h16"/><path d="M5 10a7 7 0 0 1 14 0"/><path d="M5 14v6a1 1 0 0 1-1 1H2"/></svg></span>
+            <div class="timeline-body">
+              <h3>Handoff</h3>
+              <p>The refined PRD and the prototype are the handoff, and both are AI-friendly. Engineering's agents can read them directly, starting with a scoping agent that helps engineers plan the work before they build it.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <span class="timeline-marker" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14.639V21"/><path d="M20 10.656V21"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18.463V21"/><path d="M8 14.656V21"/></svg></span>
+            <div class="timeline-body">
+              <h3>Analyse the results</h3>
+              <p>Once the work is live, we check it against the measures of success in its PRD. A scheduled agent tracks usage for a set period and reports back, while we run customer interviews and decide what to do next. Those findings become Step 1 of the next project.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="timeline-loop">
+          <a class="timeline-loop-link" href="#step-1">
+            <span class="timeline-marker" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
+            <span class="timeline-loop-label-row"><span class="timeline-loop-label">Back to step 1, with what we learned</span></span>
+          </a>
+        </p>
+      </div>
     </section>
 
     <section class="article-section">

@@ -967,6 +967,332 @@ p strong {
   margin-top: 1em;
 }
 
+/* ===========================================================
+   Process timeline (AI-native design process)
+
+   Each step is a numbered stop on one vertical line, and the
+   line ends in a return marker, because the process loops back
+   to step 1. A dashed return path runs up the right-hand side,
+   from the return marker back to step 1, and the return marker
+   is a link that scrolls back up to it. Without script.js every
+   step is shown in its neutral state; with it, stops light up in
+   the accent colour as the reader scrolls past them and the line
+   fills in behind. Only colour and a scaleY on the line change.
+   =========================================================== */
+.timeline-wrap {
+  --marker-size: 2.5rem;
+  --line-width: 2px;
+  --return-color: color-mix(in srgb, var(--color-description) 55%, transparent);
+  /* How far the return path reaches past the text column. */
+  --return-reach: 2.5rem;
+  /* The shorter loop from feedback back to design sits inside it. */
+  --iterate-reach: 1.25rem;
+  --iterate-color: color-mix(in srgb, var(--color-description) 55%, transparent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-step,
+.timeline-loop-link {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marker-size) minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: start;
+}
+
+.timeline-step {
+  padding-bottom: 2.5rem;
+}
+
+/* The link scrolls step 1 to the centre of the window, but a jump
+   without script.js lands it clear of the top edge too. */
+#step-1 {
+  scroll-margin-top: 6rem;
+}
+
+#step-1:focus {
+  outline: none;
+}
+
+/* The line runs from the bottom of this stop to the top of the next. */
+.timeline-step::before,
+.timeline-step::after {
+  content: "";
+  position: absolute;
+  top: var(--marker-size);
+  bottom: 0;
+  left: calc(var(--marker-size) / 2 - var(--line-width) / 2);
+  width: var(--line-width);
+  border-radius: var(--line-width);
+  background: var(--color-border);
+}
+
+/* The accent line that fills in as the next stop is reached. */
+.timeline-step::after {
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-step.is-filled::after {
+  transform: scaleY(1);
+}
+
+/* The last stretch leads back to the start, so it's dashed. Every dashed
+   line on the timeline is drawn the same way: 6px dashes with 6px gaps,
+   repeated a whole number of times ("round") so no line ends on a
+   clipped dash, and the gaps stay the same size all the way along. */
+.timeline-step:last-child::before,
+.timeline-step:last-child::after {
+  border-radius: 0;
+  -webkit-mask: linear-gradient(transparent 3px, #000 3px 9px, transparent 9px) center top / 2px 12px no-repeat round;
+  mask: linear-gradient(transparent 3px, #000 3px 9px, transparent 9px) center top / 2px 12px no-repeat round;
+}
+
+.timeline-marker {
+  display: grid;
+  place-items: center;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-description);
+  background: var(--color-background);
+  border: 1.5px solid var(--color-border);
+  border-radius: 50%;
+  transition:
+    color var(--transition-duration) var(--transition-ease),
+    background-color var(--transition-duration) var(--transition-ease),
+    border-color var(--transition-duration) var(--transition-ease);
+}
+
+.is-reached .timeline-marker {
+  color: var(--color-background);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.timeline-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  /* Centres the first line of the title on the marker. */
+  padding-top: calc((var(--marker-size) - 1.75rem) / 2);
+}
+
+.timeline-body h3 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.timeline-body p + p {
+  margin-top: 0.5em;
+}
+
+/* ---------- The way back to step 1 ---------- */
+.timeline-loop {
+  margin: 0;
+}
+
+.timeline-loop-link {
+  align-items: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-description);
+  text-decoration: none;
+  transition: color var(--transition-duration) var(--transition-ease);
+}
+
+.timeline-loop .timeline-marker {
+  border-style: dashed;
+}
+
+.timeline-loop.is-reached .timeline-loop-link {
+  color: var(--color-accent);
+}
+
+.timeline-loop.is-reached .timeline-marker {
+  border-style: solid;
+}
+
+/* The label underlines on hover, like the site's other text links. */
+.timeline-loop-label {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--transition-duration) var(--transition-ease);
+}
+
+@media (hover: hover) {
+  .timeline-loop-link:hover {
+    color: var(--color-accent);
+  }
+
+  .timeline-loop-link:hover .timeline-loop-label {
+    text-decoration-color: var(--color-accent-50);
+  }
+
+  .timeline-loop-link:hover .timeline-marker {
+    color: var(--color-background);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    border-style: solid;
+  }
+}
+
+.timeline-loop-link:active {
+  opacity: 0.7;
+}
+
+/* Two loops run up the margin, each in three dashed lines with square
+   corners: one from the end of the title it loops back to, with an
+   arrowhead pointing at it, out into the margin; one up the margin; and
+   one back in from where the loop starts. The long one goes from the
+   return label back to step 1; the short one, inside it, from feedback &
+   testing back to design. All use the same 6px dashes as the timeline. */
+.timeline-step:first-child h3,
+.timeline-step:nth-child(4) h3,
+.timeline-step:nth-child(5) h3,
+.timeline-loop-label-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.timeline-step:first-child h3::after,
+.timeline-step:nth-child(4) h3::after,
+.timeline-step:nth-child(5) h3::after,
+.timeline-loop-label-row::after {
+  content: "";
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  height: 12px;
+  /* Runs past the text column to the corner in the margin. */
+  margin-right: calc(-1 * var(--path-reach, var(--return-reach)));
+  background-color: var(--path-color, var(--return-color));
+  transition: background-color var(--transition-duration) var(--transition-ease);
+  -webkit-mask: linear-gradient(to right, transparent 3px, #000 3px 9px, transparent 9px) left center / 12px 2px round no-repeat;
+  mask: linear-gradient(to right, transparent 3px, #000 3px 9px, transparent 9px) left center / 12px 2px round no-repeat;
+}
+
+/* The lines into step 1 and design carry the arrowhead, with the dashes
+   starting just after it. */
+.timeline-step:first-child h3::after,
+.timeline-step:nth-child(4) h3::after {
+  padding-left: 12px;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M7 1 2 6l5 5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") left center / 8px 12px no-repeat border-box,
+    linear-gradient(to right, transparent 3px, #000 3px 9px, transparent 9px) left center / 12px 2px round no-repeat content-box;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M7 1 2 6l5 5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") left center / 8px 12px no-repeat border-box,
+    linear-gradient(to right, transparent 3px, #000 3px 9px, transparent 9px) left center / 12px 2px round no-repeat content-box;
+}
+
+/* The line down the margin, between the two rows. Both rows centre on
+   their markers, so it starts and ends half a marker in from the top
+   and bottom, and meets the ends of the two lines above. */
+.timeline-wrap::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--marker-size) / 2 - 1px);
+  bottom: calc(var(--marker-size) / 2 - 1px);
+  left: calc(100% + var(--return-reach) - 2px);
+  width: 2px;
+  background-color: var(--return-color);
+  pointer-events: none;
+  transition: background-color var(--transition-duration) var(--transition-ease);
+  -webkit-mask: linear-gradient(transparent 3px, #000 3px 9px, transparent 9px) center top / 2px 12px no-repeat round;
+  mask: linear-gradient(transparent 3px, #000 3px 9px, transparent 9px) center top / 2px 12px no-repeat round;
+}
+
+/* The short loop: design (step 4) and feedback & testing (step 5). */
+.timeline-step:nth-child(4) h3,
+.timeline-step:nth-child(5) h3 {
+  --path-reach: var(--iterate-reach);
+  --path-color: var(--iterate-color);
+}
+
+/* Its line up the margin runs from the design row to the feedback row:
+   from half a marker into step 4 to half a marker into step 5. */
+.timeline-step:nth-child(4) .timeline-body::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--marker-size) / 2 - 1px);
+  bottom: calc(var(--marker-size) / -2 + 1px);
+  left: calc(100% + var(--iterate-reach) - 2px);
+  width: 2px;
+  background-color: var(--iterate-color);
+  pointer-events: none;
+  transition: background-color var(--transition-duration) var(--transition-ease);
+  -webkit-mask: linear-gradient(transparent 3px, #000 3px 9px, transparent 9px) center top / 2px 12px no-repeat round;
+  mask: linear-gradient(transparent 3px, #000 3px 9px, transparent 9px) center top / 2px 12px no-repeat round;
+}
+
+.timeline-wrap:has(.timeline-step:nth-child(5).is-reached) {
+  --iterate-color: var(--color-accent-50);
+}
+
+/* The path shows faintly in the accent once the loop is reached, and
+   fully while the link is hovered or focused. */
+.timeline-wrap:has(.timeline-loop.is-reached) {
+  --return-color: var(--color-accent-50);
+}
+
+.timeline-wrap:has(.timeline-loop-link:hover, .timeline-loop-link:focus-visible) {
+  --return-color: var(--color-accent);
+}
+
+/* No room in the margin beside the text, so the return path is left out
+   and the link alone leads back. */
+@media (max-width: 47.5em) {
+  .timeline-wrap::after,
+  .timeline-step:first-child h3::after,
+  .timeline-step:nth-child(4) h3::after,
+  .timeline-step:nth-child(5) h3::after,
+  .timeline-step:nth-child(4) .timeline-body::after,
+  .timeline-loop-label-row::after {
+    display: none;
+  }
+}
+
+@media (max-width: 43.75em) {
+  .timeline-wrap {
+    --marker-size: 2rem;
+  }
+
+  .timeline-step,
+  .timeline-loop-link {
+    column-gap: 1rem;
+  }
+
+  .timeline-step {
+    padding-bottom: 2rem;
+  }
+
+  .timeline-marker svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-step::after {
+    transition: none;
+  }
+}
+
 
 /* No padding, so image edges line up with the text and the page edges. */
 .figure {
@@ -983,6 +1309,30 @@ p strong {
   width: 100%;
   border-radius: 4px;
   box-shadow: 0 0 0 1px var(--color-image-edge);
+}
+
+/* Illustrations drawn for each theme: the page shows the one that matches
+   the current theme, whether it comes from the system or the toggle. */
+.illustration-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .illustration-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .illustration-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .illustration-light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .illustration-dark {
+    display: block;
+  }
 }
 
 /* Only while loading (script.js), so transparent logos and brand

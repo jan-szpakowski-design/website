@@ -91,7 +91,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------- Screenshots: click to see larger ---------- */
-  const shots = document.querySelectorAll('.figure img');
+  // Drawn illustrations are sharp at any size, so only screenshots enlarge.
+  const shots = document.querySelectorAll('.figure img:not(.figure-illustration)');
 
   if (shots.length && typeof HTMLDialogElement === 'function') {
     const wide = window.matchMedia('(min-width: 43.8125em)');
@@ -295,5 +296,55 @@ document.addEventListener('DOMContentLoaded', () => {
       else url.searchParams.set('filter', value);
       window.history.replaceState(null, '', url);
     });
+  }
+
+  /* ---------- Process timeline: light up the steps as they are read ---------- */
+  const timeline = document.querySelector('.timeline');
+
+  if (timeline) {
+    const steps = [...timeline.querySelectorAll('.timeline-step')];
+    const loop = document.querySelector('.timeline-loop');
+    const stops = loop ? [...steps, loop] : steps;
+    let queued = false;
+
+    // A stop counts as reached once its marker passes 60% of the way down the
+    // window, so the step lights up while it is being read, not after.
+    const update = () => {
+      queued = false;
+      const line = window.innerHeight * 0.6;
+      const reached = stops.map((stop) =>
+        stop.querySelector('.timeline-marker').getBoundingClientRect().top < line);
+      stops.forEach((stop, i) => stop.classList.toggle('is-reached', reached[i]));
+      steps.forEach((step, i) => step.classList.toggle('is-filled', Boolean(reached[i + 1])));
+    };
+
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+
+    // "Back to step 1" glides back up to the first step, then moves focus
+    // there so keyboard and screen reader users carry on from step 1 too.
+    const back = document.querySelector('.timeline-loop-link');
+    const first = document.getElementById('step-1');
+    const calmTimeline = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (back && first) {
+      back.addEventListener('click', (event) => {
+        event.preventDefault();
+        first.scrollIntoView({
+          behavior: calmTimeline.matches ? 'auto' : 'smooth',
+          block: 'center',
+        });
+        first.focus({ preventScroll: true });
+        window.history.replaceState(null, '', '#step-1');
+      });
+    }
   }
 });
